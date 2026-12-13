@@ -1,0 +1,187 @@
+[gd_scene load_steps=16 format=3 uid="uid://cg3xy41f6ewkn"]
+
+[ext_resource type="Script" uid="uid://btttpoef3rd6n" path="res://scripts/end_scene.gd" id="1_fjxr3"]
+[ext_resource type="FontFile" uid="uid://45gyrjil4af1" path="res://resources/plumppixel.ttf" id="1_nld2j"]
+[ext_resource type="Shader" uid="uid://cni7hyvkhals3" path="res://resources/pixel_rotation.gdshader" id="3_ojf8p"]
+[ext_resource type="Texture2D" uid="uid://b65a06vay7hwb" path="res://sprites/hat-Sheet.png" id="4_4835h"]
+[ext_resource type="Texture2D" uid="uid://ds24wum2t8q03" path="res://sprites/tile.png" id="5_ojf8p"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gxua3"]
+shader = ExtResource("3_ojf8p")
+shader_parameter/pixel_size = 3.0000001425
+shader_parameter/mix_sampling = 0
+shader_parameter/skin = Color(1, 1, 1, 1)
+shader_parameter/flash = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8fc1"]
+atlas = ExtResource("4_4835h")
+region = Rect2(54, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xo05s"]
+atlas = ExtResource("4_4835h")
+region = Rect2(0, 0, 54, 54)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hyprt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o8fc1")
+}],
+"loop": true,
+"name": &"asleep",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xo05s")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fjxr3"]
+shader = ExtResource("3_ojf8p")
+shader_parameter/pixel_size = 3.22000015295
+shader_parameter/mix_sampling = 0
+shader_parameter/skin = Color(1, 1, 1, 1)
+shader_parameter/flash = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_7ge28"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.135, 0.6533333)
+colors = PackedColorArray(0, 0, 0, 0.5921569, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ojf8p"]
+gradient = SubResource("Gradient_7ge28")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_fjxr3"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="Curve" id="Curve_ojf8p"]
+_data = [Vector2(0, 0.29213488), 0.0, 0.0, 0, 0, Vector2(0.25000003, 1), 0.0, 0.0, 0, 0, Vector2(0.5523256, 0.9101124), 0.0, 0.0, 0, 0, Vector2(0.86046517, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.41573036), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_4835h"]
+font = ExtResource("1_nld2j")
+
+[node name="end_scene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fjxr3")
+
+[node name="BG" type="TextureRect" parent="."]
+z_index = -4
+layout_mode = 0
+offset_right = 648.0
+offset_bottom = 1024.0
+texture = ExtResource("5_ojf8p")
+stretch_mode = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -206.0
+offset_top = -842.0
+offset_right = 212.0
+offset_bottom = -645.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.39215687)
+theme_override_constants/line_separation = 15
+theme_override_constants/shadow_offset_x = 8
+theme_override_constants/shadow_offset_y = 8
+theme_override_fonts/normal_font = ExtResource("1_nld2j")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[wave]
+Thanks for playing [br]
+i hope you liked my silly game :p
+[/wave]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -206.0
+offset_top = -391.0
+offset_right = 212.0
+offset_bottom = -194.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/default_color = Color(1, 0.12156863, 0.38431373, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3137255)
+theme_override_constants/line_separation = 15
+theme_override_constants/shadow_offset_x = 8
+theme_override_constants/shadow_offset_y = 8
+theme_override_fonts/normal_font = ExtResource("1_nld2j")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[wave]
+game made by : youssy :p
+
+for the MFG gambler's jam
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="sleepy_hat" type="AnimatedSprite2D" parent="."]
+z_index = 1
+material = SubResource("ShaderMaterial_gxua3")
+position = Vector2(324, 520)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_hyprt")
+animation = &"asleep"
+
+[node name="shadow" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.5176471)
+show_behind_parent = true
+z_index = -1
+material = SubResource("ShaderMaterial_fjxr3")
+position = Vector2(324, 616)
+scale = Vector2(1.55, 0.723)
+texture = SubResource("GradientTexture2D_ojf8p")
+
+[node name="sleep_particle" type="CPUParticles2D" parent="."]
+process_mode = 3
+position = Vector2(362, 484)
+amount = 3
+texture = SubResource("ViewportTexture_fjxr3")
+lifetime = 2.0
+speed_scale = 0.85
+direction = Vector2(1, -1)
+spread = 13.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 32.0
+initial_velocity_max = 32.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_ojf8p")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(11, 13)
+
+[node name="Label" type="Label" parent="SubViewport"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "z"
+label_settings = SubResource("LabelSettings_4835h")

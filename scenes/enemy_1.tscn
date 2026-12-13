@@ -1,0 +1,48 @@
+[gd_scene load_steps=6 format=3 uid="uid://dxvrkmm8bw6mh"]
+
+[ext_resource type="Script" uid="uid://b43lw3biwgnng" path="res://scripts/enemy_1.gd" id="1_6rag5"]
+[ext_resource type="Shader" uid="uid://cni7hyvkhals3" path="res://resources/pixel_rotation.gdshader" id="2_43ckr"]
+[ext_resource type="Texture2D" uid="uid://pg6vptot3jgi" path="res://sprites/dash_ghost.png" id="2_q6lh0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8f8ux"]
+shader = ExtResource("2_43ckr")
+shader_parameter/pixel_size = 4.0
+shader_parameter/mix_sampling = 0
+shader_parameter/skin = Color(1, 0.12156863, 0.38431373, 1)
+shader_parameter/flash = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a1412"]
+size = Vector2(36, 36)
+
+[node name="enemy1" type="CharacterBody2D" node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_6rag5")
+sprite = NodePath("sprite")
+
+[node name="sprite" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_8f8ux")
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("2_q6lh0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_a1412")
+
+[node name="markers" type="Node2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="markers"]
+position = Vector2(32, -12)
+
+[node name="Marker2D2" type="Marker2D" parent="markers"]
+position = Vector2(32, 12)
+
+[node name="Marker2D3" type="Marker2D" parent="markers"]
+position = Vector2(-32, -12)
+
+[node name="Marker2D4" type="Marker2D" parent="markers"]
+position = Vector2(-32, 12)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.25
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

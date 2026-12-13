@@ -1,0 +1,191 @@
+[gd_scene load_steps=21 format=3 uid="uid://bdp0owv4ngwnf"]
+
+[ext_resource type="Script" uid="uid://4rllxu4dvc6w" path="res://scripts/world.gd" id="1_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://c0k3q4d0muju0" path="res://scenes/player.tscn" id="1_rwgxs"]
+[ext_resource type="Script" uid="uid://d012ejviys3m" path="res://scripts/boss.gd" id="3_7r4gi"]
+[ext_resource type="Texture2D" uid="uid://dh63rijexrc77" path="res://icon.svg" id="4_71j4m"]
+[ext_resource type="Shader" uid="uid://cni7hyvkhals3" path="res://resources/pixel_rotation.gdshader" id="4_e3hyu"]
+[ext_resource type="Script" uid="uid://oir8r4ng54sy" path="res://scripts/state_machine_manager.gd" id="4_k0juu"]
+[ext_resource type="Script" uid="uid://2ynf2n83v80" path="res://scripts/boss/hat.gd" id="4_q5onr"]
+[ext_resource type="Texture2D" uid="uid://b32ff7i2ge5dr" path="res://sprites/hat.png" id="5_q5onr"]
+[ext_resource type="Script" uid="uid://duib3ga452tc1" path="res://scripts/boss/hat_attack_2.gd" id="6_i7141"]
+[ext_resource type="Script" uid="uid://dysjlk6ey1146" path="res://scripts/boss/hat_attack_1.gd" id="6_qfnet"]
+[ext_resource type="Script" uid="uid://dtx12u340a8gw" path="res://scripts/boss/hat_attack_3.gd" id="7_i7141"]
+[ext_resource type="Script" uid="uid://cf0pa53xeeq1m" path="res://scripts/boss/shoot.gd" id="8_4mrxx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e3hyu"]
+shader = ExtResource("4_e3hyu")
+shader_parameter/pixel_size = 2.6170001243075
+shader_parameter/mix_sampling = 0
+shader_parameter/skin = Color(1, 1, 1, 1)
+shader_parameter/flash = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_71j4m"]
+size = Vector2(42, 42)
+
+[sub_resource type="Animation" id="Animation_w7kh3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_7r4gi"]
+resource_name = "pull"
+length = 0.55
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.5, 0.55),
+"transitions": PackedFloat32Array(0.5, 0.22531271, 0.22531271, 1.2745603),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.386, 1.398), Vector2(1.952, 2.338), Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_e3hyu"]
+resource_name = "vomit"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.18244408, 0.28244406),
+"transitions": PackedFloat32Array(-0.5, -0.5, -0.5, -0.5),
+"update": 0,
+"values": [Vector2(2.482, 2.362), Vector2(1.808, 2.82), Vector2(2.482, 2.819), Vector2(1.808, 2.362)]
+}
+
+[sub_resource type="Animation" id="Animation_q5onr"]
+resource_name = "shoot"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.2),
+"transitions": PackedFloat32Array(2, 0.5, 0.5, 0.5),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.636, 1.247), Vector2(1.388, 2.658), Vector2(2, 2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q5onr"]
+_data = {
+&"RESET": SubResource("Animation_w7kh3"),
+&"pull": SubResource("Animation_7r4gi"),
+&"shoot": SubResource("Animation_q5onr"),
+&"vomit": SubResource("Animation_e3hyu")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7r4gi"]
+size = Vector2(32, 32)
+
+[node name="world" type="Node2D"]
+script = ExtResource("1_4wyf3")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1180.0
+offset_bottom = 668.0
+color = Color(0.027432973, 0.059867598, 0.09073218, 1)
+
+[node name="car" parent="." instance=ExtResource("1_rwgxs")]
+position = Vector2(358, 230)
+
+[node name="boss" type="Node2D" parent="."]
+position = Vector2(553, 98)
+script = ExtResource("3_7r4gi")
+
+[node name="hat" type="Area2D" parent="boss"]
+position = Vector2(39, 54)
+script = ExtResource("4_q5onr")
+
+[node name="Sprite2D" type="Sprite2D" parent="boss/hat"]
+material = SubResource("ShaderMaterial_e3hyu")
+position = Vector2(0, -24)
+scale = Vector2(2, 2)
+texture = ExtResource("5_q5onr")
+offset = Vector2(0, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boss/hat"]
+shape = SubResource("RectangleShape2D_71j4m")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="boss/hat"]
+libraries = {
+&"": SubResource("AnimationLibrary_q5onr")
+}
+
+[node name="states_manager" type="Node" parent="boss/hat" node_paths=PackedStringArray("parent")]
+script = ExtResource("4_k0juu")
+parent = NodePath("..")
+
+[node name="hat_attack1" type="Node" parent="boss/hat/states_manager" node_paths=PackedStringArray("center", "sprite", "animation")]
+script = ExtResource("6_qfnet")
+center = NodePath("../../../../Marker2D")
+sprite = NodePath("../../Sprite2D")
+animation = NodePath("../../AnimationPlayer")
+
+[node name="Timer" type="Timer" parent="boss/hat/states_manager/hat_attack1"]
+wait_time = 0.09
+
+[node name="hat_attack2" type="Node" parent="boss/hat/states_manager" node_paths=PackedStringArray("sprite", "animation")]
+script = ExtResource("6_i7141")
+sprite = NodePath("../../Sprite2D")
+animation = NodePath("../../AnimationPlayer")
+
+[node name="Timer" type="Timer" parent="boss/hat/states_manager/hat_attack2"]
+wait_time = 0.15
+
+[node name="hat_attack3" type="Node" parent="boss/hat/states_manager"]
+script = ExtResource("7_i7141")
+
+[node name="Timer" type="Timer" parent="boss/hat/states_manager/hat_attack3"]
+wait_time = 0.5
+
+[node name="left_hand" type="Area2D" parent="boss"]
+position = Vector2(-47, 106)
+
+[node name="Sprite2D" type="Sprite2D" parent="boss/left_hand"]
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("4_71j4m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boss/left_hand"]
+shape = SubResource("RectangleShape2D_7r4gi")
+
+[node name="states_manager" type="Node" parent="boss/left_hand" node_paths=PackedStringArray("parent")]
+script = ExtResource("4_k0juu")
+parent = NodePath("..")
+
+[node name="shoot" type="Node" parent="boss/left_hand/states_manager" node_paths=PackedStringArray("player")]
+script = ExtResource("8_4mrxx")
+player = NodePath("../../../../car")
+
+[node name="Timer" type="Timer" parent="boss/left_hand/states_manager/shoot"]
+wait_time = 0.35
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(538, 300)
+
+[connection signal="timeout" from="boss/hat/states_manager/hat_attack1/Timer" to="boss/hat/states_manager/hat_attack1" method="_on_timer_timeout"]
+[connection signal="timeout" from="boss/hat/states_manager/hat_attack2/Timer" to="boss/hat/states_manager/hat_attack2" method="_on_timer_timeout"]
+[connection signal="timeout" from="boss/hat/states_manager/hat_attack3/Timer" to="boss/hat/states_manager/hat_attack3" method="_on_timer_timeout"]
+[connection signal="timeout" from="boss/left_hand/states_manager/shoot/Timer" to="boss/left_hand/states_manager/shoot" method="_on_timer_timeout"]

@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://c0k3q4d0muju0"]
+
+[ext_resource type="Script" uid="uid://d2ugweukagmda" path="res://scenes/car.gd" id="1_7ge28"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_eoxbu"]
+size = Vector2(20, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ge28"]
+size = Vector2(20, 32)
+
+[node name="car" type="CharacterBody2D"]
+position = Vector2(339, 216)
+script = ExtResource("1_7ge28")
+
+[node name="sprite" type="MeshInstance2D" parent="."]
+modulate = Color(0.9647059, 0.1882353, 0.5647059, 1)
+mesh = SubResource("QuadMesh_eoxbu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_7ge28")

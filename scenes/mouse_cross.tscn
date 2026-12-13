@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://bq0g5euwgf6bp"]
+
+[ext_resource type="Shader" uid="uid://cni7hyvkhals3" path="res://resources/pixel_rotation.gdshader" id="1_mxr63"]
+[ext_resource type="Texture2D" uid="uid://2clie2vojld8" path="res://sprites/mouse_cross.png" id="2_23grt"]
+[ext_resource type="Script" uid="uid://g8e2susq4ur8" path="res://scripts/mouse_cross.gd" id="3_23grt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3bwa4"]
+shader = ExtResource("1_mxr63")
+shader_parameter/pixel_size = 2.250000106875
+shader_parameter/mix_sampling = 0
+shader_parameter/skin = Color(1, 1, 1, 1)
+shader_parameter/flash = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[node name="mouse_cross" type="Sprite2D"]
+process_mode = 3
+z_index = 2
+material = SubResource("ShaderMaterial_3bwa4")
+scale = Vector2(2, 2)
+texture = ExtResource("2_23grt")
+script = ExtResource("3_23grt")

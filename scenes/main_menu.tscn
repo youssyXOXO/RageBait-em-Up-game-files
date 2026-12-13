@@ -1,0 +1,205 @@
+[gd_scene load_steps=18 format=3 uid="uid://kyfvqw3s64on"]
+
+[ext_resource type="Script" uid="uid://bnxsk3ul4oufx" path="res://scripts/main_menu.gd" id="1_ekxnf"]
+[ext_resource type="FontFile" uid="uid://45gyrjil4af1" path="res://resources/plumppixel.ttf" id="1_l6cm7"]
+[ext_resource type="Texture2D" uid="uid://ds24wum2t8q03" path="res://sprites/tile.png" id="2_wu84c"]
+[ext_resource type="Texture2D" uid="uid://b7g1mmblx06rs" path="res://sprites/icon.png" id="3_bqqt6"]
+[ext_resource type="Shader" uid="uid://c1bi003v5pxkt" path="res://resources/font_shader.gdshader" id="4_oa1go"]
+[ext_resource type="Script" uid="uid://63jqwodiyxg" path="res://scripts/custom_bbcode.gd" id="4_rtw2f"]
+[ext_resource type="Shader" uid="uid://cni7hyvkhals3" path="res://resources/pixel_rotation.gdshader" id="5_rtw2f"]
+[ext_resource type="Texture2D" uid="uid://cbjpmx7g86sho" path="res://sprites/meow2.png" id="8_tbmy8"]
+[ext_resource type="Texture2D" uid="uid://cd6a6fcw8s0vt" path="res://sprites/meow1.png" id="9_jk1qb"]
+
+[sub_resource type="Curve" id="Curve_jk1qb"]
+_limits = [-120.0, 10.0, 0.0, 12.0]
+_data = [Vector2(0, -120), 0.0, 0.0, 0, 0, Vector2(1.3695652, -19.213486), 0.0, 0.0, 0, 0, Vector2(9, 0), 0.0, 0.0, 0, 0, Vector2(12, 10), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Curve" id="Curve_5dd4i"]
+_limits = [0.0, 12.0, -120.0, 10.0]
+_data = [Vector2(-120, 0), 0.0, 0.0, 0, 0, Vector2(-19.213, 1.37), 0.0, 0.0, 0, 0, Vector2(0, 9), 0.0, 0.0, 0, 0, Vector2(10, 12), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tbmy8"]
+shader = ExtResource("4_oa1go")
+shader_parameter/jitter_strength = 2.0
+shader_parameter/jitter_speed = 8.0
+shader_parameter/jitter_frequency = 12.0
+shader_parameter/separate_xy = true
+shader_parameter/time_offset = 0.0
+shader_parameter/enable_rotation = true
+shader_parameter/rotation_strength = 5.0
+shader_parameter/rotation_speed = 3.0
+shader_parameter/rotation_frequency = 0.10000000149012
+shader_parameter/enable_scaling = true
+shader_parameter/scale_strength = 0.1
+shader_parameter/scale_speed = 0.79300003440762
+shader_parameter/scale_frequency = 2.79700012959762
+shader_parameter/base_scale = 1.0
+shader_parameter/text_color = Color(1, 1, 1, 1)
+shader_parameter/use_custom_color = false
+shader_parameter/shake_intensity = 0.5
+shader_parameter/enable_pixelation = true
+shader_parameter/pixel_size = 4.0
+shader_parameter/adaptive_pixels = true
+shader_parameter/enable_outline = true
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_thickness = 1.0
+shader_parameter/chromatic_aberration = false
+shader_parameter/aberration_strength = 1.0
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_oa1go"]
+script = ExtResource("4_rtw2f")
+metadata/_custom_type_script = "uid://63jqwodiyxg"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oa1go"]
+shader = ExtResource("5_rtw2f")
+shader_parameter/pixel_size = 4.0
+shader_parameter/mix_sampling = 0
+shader_parameter/skin = Color(1, 1, 1, 1)
+shader_parameter/flash = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="ImageTexture" id="ImageTexture_tbmy8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jk1qb"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.74509805)
+shadow_color = Color(0, 0, 0, 0.47058824)
+shadow_size = 3
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5dd4i"]
+bg_color = Color(1, 0.12156863, 0.38431373, 1)
+
+[node name="main_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ekxnf")
+audio_curve = SubResource("Curve_jk1qb")
+tick_curve = SubResource("Curve_5dd4i")
+
+[node name="BG" type="TextureRect" parent="."]
+z_index = -4
+layout_mode = 0
+offset_right = 648.0
+offset_bottom = 1024.0
+texture = ExtResource("2_wu84c")
+stretch_mode = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -244.0
+offset_right = 153.0
+offset_bottom = -200.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/normal_font = ExtResource("1_l6cm7")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[wave]press anything to start[/wave]"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="RichTextLabel" parent="."]
+material = SubResource("ShaderMaterial_tbmy8")
+layout_mode = 0
+offset_left = 44.0
+offset_top = 293.0
+offset_right = 577.0
+offset_bottom = 482.0
+theme_override_fonts/normal_font = ExtResource("1_l6cm7")
+theme_override_font_sizes/normal_font_size = 86
+bbcode_enabled = true
+text = "[wave amp=50]Ragebait  'em    Up"
+horizontal_alignment = 1
+vertical_alignment = 1
+custom_effects = [SubResource("RichTextEffect_oa1go")]
+
+[node name="Icon" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_oa1go")
+position = Vector2(328, 423)
+scale = Vector2(2.73, 2.73)
+texture = ExtResource("3_bqqt6")
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 917.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(1, 0.12156863, 0.38431373, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3137255)
+theme_override_constants/line_separation = 15
+theme_override_constants/shadow_offset_x = 8
+theme_override_constants/shadow_offset_y = 8
+theme_override_fonts/normal_font = ExtResource("1_l6cm7")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[wave]
+game made by : youssy :p                    for the MFG gambler's jam
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 580.0
+offset_right = 477.0
+offset_bottom = 728.0
+theme_override_constants/separation = -16
+alignment = 1
+
+[node name="audio2" type="HSlider" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_constants/center_grabber = 1
+theme_override_constants/tick_offset = -8
+theme_override_icons/grabber = ExtResource("9_jk1qb")
+theme_override_icons/grabber_highlight = ExtResource("9_jk1qb")
+theme_override_icons/tick = SubResource("ImageTexture_tbmy8")
+theme_override_styles/slider = SubResource("StyleBoxFlat_jk1qb")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_5dd4i")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_5dd4i")
+max_value = 12.0
+value = 9.0
+tick_count = 12
+
+[node name="audio" type="HSlider" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_constants/center_grabber = 1
+theme_override_constants/tick_offset = -8
+theme_override_icons/grabber = ExtResource("8_tbmy8")
+theme_override_icons/grabber_highlight = ExtResource("8_tbmy8")
+theme_override_icons/tick = SubResource("ImageTexture_tbmy8")
+theme_override_styles/slider = SubResource("StyleBoxFlat_jk1qb")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_5dd4i")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_5dd4i")
+max_value = 12.0
+value = 9.0
+tick_count = 12
+
+[connection signal="mouse_entered" from="HBoxContainer" to="." method="_on_h_box_container_mouse_entered"]
+[connection signal="mouse_exited" from="HBoxContainer" to="." method="_on_h_box_container_mouse_exited"]
+[connection signal="mouse_entered" from="HBoxContainer/audio2" to="." method="_on_audio_2_mouse_entered"]
+[connection signal="mouse_exited" from="HBoxContainer/audio2" to="." method="_on_audio_mouse_exited"]
+[connection signal="value_changed" from="HBoxContainer/audio2" to="." method="_on_audio_2_value_changed"]
+[connection signal="mouse_entered" from="HBoxContainer/audio" to="." method="_on_audio_2_mouse_entered"]
+[connection signal="mouse_exited" from="HBoxContainer/audio" to="." method="_on_audio_mouse_exited"]
+[connection signal="value_changed" from="HBoxContainer/audio" to="." method="_on_audio_value_changed"]

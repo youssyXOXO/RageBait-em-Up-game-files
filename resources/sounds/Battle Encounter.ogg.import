@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bwlgbfxfjh2j2"
+path="res://.godot/imported/Battle Encounter.ogg-5f3280b000a91f3a9cfae4ad9abbf0eb.oggvorbisstr"
+
+[deps]
+
+source_file="res://resources/sounds/Battle Encounter.ogg"
+dest_files=["res://.godot/imported/Battle Encounter.ogg-5f3280b000a91f3a9cfae4ad9abbf0eb.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

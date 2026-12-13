@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://brw8cqbuvef5m"]
+
+[ext_resource type="Script" uid="uid://dda4r4o3nfjsw" path="res://scripts/player_bullet.gd" id="1_0cue5"]
+[ext_resource type="Shader" uid="uid://cni7hyvkhals3" path="res://resources/pixel_rotation.gdshader" id="2_opn7j"]
+[ext_resource type="Texture2D" uid="uid://dp7kabcvyg6ki" path="res://sprites/bullet.png" id="3_6lfmo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u74l0"]
+shader = ExtResource("2_opn7j")
+shader_parameter/pixel_size = 1.9600000931
+shader_parameter/mix_sampling = 0
+shader_parameter/skin = Color(1, 1, 1, 1)
+shader_parameter/flash = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b3hci"]
+size = Vector2(10, 10)
+
+[sub_resource type="Curve" id="Curve_3f3xt"]
+_data = [Vector2(0, 0.06741583), 0.0, 1.6565009, 0, 0, Vector2(0.5639535, 0.8876405), 0.66432554, 0.66432554, 0, 0, Vector2(0.9709303, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="player_bullet" type="Area2D"]
+process_mode = 3
+scale = Vector2(1.25, 1.25)
+collision_layer = 7
+collision_mask = 8
+script = ExtResource("1_0cue5")
+
+[node name="sprite" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_u74l0")
+texture = ExtResource("3_6lfmo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_b3hci")
+
+[node name="dash_ghost" type="CPUParticles2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -9.094947e-13)
+amount = 4
+texture = ExtResource("3_6lfmo")
+lifetime = 0.15000000000000002
+gravity = Vector2(0, 0)
+angle_min = 45.0
+angle_max = 45.0
+scale_amount_curve = SubResource("Curve_3f3xt")
+color = Color(1, 1, 1, 0.09019608)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

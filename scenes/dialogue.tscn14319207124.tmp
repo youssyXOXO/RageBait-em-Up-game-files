@@ -1,0 +1,46 @@
+[gd_scene load_steps=3 format=3 uid="uid://cassfa05sljbm"]
+
+[ext_resource type="Script" uid="uid://bcrqs2jsnr4ew" path="res://scripts/dialogue.gd" id="1_3n4vj"]
+[ext_resource type="Texture2D" uid="uid://b7g1mmblx06rs" path="res://sprites/icon.png" id="2_3n4vj"]
+
+[node name="dialogue" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_3n4vj")
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 910.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(0, 114)
+
+[node name="text" type="RichTextLabel" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 163.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="speaker" type="Panel" parent="Panel"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = -62.0
+offset_right = 131.0
+offset_bottom = 38.0
+
+[node name="TextureRect" type="TextureRect" parent="Panel/speaker"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_3n4vj")

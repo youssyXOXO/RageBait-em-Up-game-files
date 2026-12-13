@@ -1,0 +1,152 @@
+[gd_scene load_steps=18 format=3 uid="uid://c0k3q4d0muju0"]
+
+[ext_resource type="Script" uid="uid://d2ugweukagmda" path="res://scripts/player.gd" id="1_7ge28"]
+[ext_resource type="Texture2D" uid="uid://dqp25adgdrhm8" path="res://sprites/player.png" id="2_eoxbu"]
+[ext_resource type="Texture2D" uid="uid://pg6vptot3jgi" path="res://sprites/dash_ghost.png" id="2_gkaug"]
+[ext_resource type="Shader" uid="uid://cni7hyvkhals3" path="res://resources/pixel_rotation.gdshader" id="3_cwcsj"]
+[ext_resource type="Texture2D" uid="uid://cidayv4d4348j" path="res://sprites/gloves.png" id="5_d7i8v"]
+[ext_resource type="Texture2D" uid="uid://bcewc2vy7lybg" path="res://sprites/shoot_particle.png" id="6_l6whh"]
+
+[sub_resource type="Curve" id="Curve_l6whh"]
+_data = [Vector2(0, 0.22471917), 0.0, 0.0, 0, 0, Vector2(0.12790698, 1), 0.0, 0.0, 0, 0, Vector2(0.34883726, 0.92134833), 0.0, 0.0, 0, 0, Vector2(0.45930237, 0.73033714), 0.0, 0.0, 0, 0, Vector2(0.5523256, 0.94382024), -0.18118009, -0.18118009, 0, 0, Vector2(0.633721, 0.68539333), 0.0, 0.0, 0, 0, Vector2(0.68604654, 1), 0.0, 0.0, 0, 0, Vector2(0.86046517, 0.8651686), 0.0, 0.0, 0, 0, Vector2(1, 0.28089893), 6.902094, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Curve" id="Curve_eoxbu"]
+_limits = [0.0, 1.6, 0.0, 1.0]
+_data = [Vector2(0, 1.6), 0.0, 0.0, 0, 0, Vector2(1, 1.1505617), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_gkaug"]
+_data = [Vector2(0, 0.41573036), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d7i8v"]
+shader = ExtResource("3_cwcsj")
+shader_parameter/pixel_size = 2.250000106875
+shader_parameter/mix_sampling = 0
+shader_parameter/skin = Color(1, 1, 1, 1)
+shader_parameter/flash = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_7ge28"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.135, 0.6533333)
+colors = PackedColorArray(0, 0, 0, 0.5921569, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_eoxbu"]
+gradient = SubResource("Gradient_7ge28")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ge28"]
+size = Vector2(36, 36)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l6whh"]
+shader = ExtResource("3_cwcsj")
+shader_parameter/pixel_size = 1.8000000855
+shader_parameter/mix_sampling = 0
+shader_parameter/skin = Color(1, 1, 1, 1)
+shader_parameter/flash = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4orqs"]
+atlas = ExtResource("6_l6whh")
+region = Rect2(0, 0, 36, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q2aki"]
+atlas = ExtResource("6_l6whh")
+region = Rect2(0, 0, 9, 9)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_thewn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4orqs")
+}, {
+"duration": 0.21,
+"texture": SubResource("AtlasTexture_q2aki")
+}],
+"loop": false,
+"name": &"pop",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q2aki")
+}],
+"loop": true,
+"name": &"rest",
+"speed": 5.0
+}]
+
+[node name="player" type="CharacterBody2D"]
+script = ExtResource("1_7ge28")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+position = Vector2(1, 10)
+amount = 4
+lifetime = 0.28
+gravity = Vector2(0, 0)
+angular_velocity_min = 5.51
+angular_velocity_max = 257.88
+scale_amount_min = 10.0
+scale_amount_max = 22.75
+scale_amount_curve = SubResource("Curve_l6whh")
+color = Color(1, 1, 1, 0.25882354)
+
+[node name="dash_ghost" type="CPUParticles2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -1.5258789e-05)
+emitting = false
+amount = 4
+texture = ExtResource("2_gkaug")
+lifetime = 0.15000000000000002
+gravity = Vector2(0, 0)
+split_scale = true
+scale_curve_x = SubResource("Curve_eoxbu")
+scale_curve_y = SubResource("Curve_gkaug")
+color = Color(1, 1, 1, 0.09019608)
+
+[node name="sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+material = SubResource("ShaderMaterial_d7i8v")
+position = Vector2(0, 18)
+texture = ExtResource("2_eoxbu")
+offset = Vector2(0, -18)
+
+[node name="Sprite2D" type="Sprite2D" parent="sprite"]
+modulate = Color(1, 1, 1, 0.3529412)
+show_behind_parent = true
+use_parent_material = true
+position = Vector2(-1, -4)
+scale = Vector2(0.93, 0.434)
+texture = SubResource("GradientTexture2D_eoxbu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_7ge28")
+
+[node name="Gloves" type="Sprite2D" parent="."]
+position = Vector2(64, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("5_d7i8v")
+
+[node name="shoot_effect" type="AnimatedSprite2D" parent="Gloves"]
+material = SubResource("ShaderMaterial_l6whh")
+position = Vector2(11, 0.5)
+sprite_frames = SubResource("SpriteFrames_thewn")
+animation = &"rest"
+speed_scale = 2.0
+
+[node name="dash_timer" type="Timer" parent="."]
+wait_time = 0.14
+one_shot = true
+
+[node name="dash_cooldown" type="Timer" parent="."]
+wait_time = 0.2
+one_shot = true
+
+[node name="shoot_cooldown" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true
+
+[connection signal="timeout" from="dash_timer" to="." method="_on_dash_timer_timeout"]

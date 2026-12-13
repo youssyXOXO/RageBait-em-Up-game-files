@@ -1,0 +1,319 @@
+[gd_scene load_steps=32 format=3 uid="uid://c0k3q4d0muju0"]
+
+[ext_resource type="Script" uid="uid://d2ugweukagmda" path="res://scripts/player.gd" id="1_7ge28"]
+[ext_resource type="Texture2D" uid="uid://dqp25adgdrhm8" path="res://sprites/player.png" id="2_eoxbu"]
+[ext_resource type="Texture2D" uid="uid://pg6vptot3jgi" path="res://sprites/dash_ghost.png" id="2_gkaug"]
+[ext_resource type="Shader" uid="uid://cni7hyvkhals3" path="res://resources/pixel_rotation.gdshader" id="3_cwcsj"]
+[ext_resource type="Texture2D" uid="uid://cqmangoofe0uy" path="res://sprites/heart.png" id="4_fjrip"]
+[ext_resource type="Texture2D" uid="uid://cidayv4d4348j" path="res://sprites/gloves.png" id="5_d7i8v"]
+[ext_resource type="Texture2D" uid="uid://bcewc2vy7lybg" path="res://sprites/shoot_particle.png" id="6_l6whh"]
+[ext_resource type="AudioStream" uid="uid://bkbaex4k4c8i1" path="res://resources/sounds/shoot.wav" id="8_d2wvv"]
+[ext_resource type="AudioStream" uid="uid://bpfw80u15fjni" path="res://resources/sounds/hurt.wav" id="9_3v2ag"]
+[ext_resource type="AudioStream" uid="uid://boblu0igr8tto" path="res://resources/sounds/dash.wav" id="10_jej6c"]
+[ext_resource type="AudioStream" uid="uid://bicf16543v35t" path="res://resources/sounds/die.wav" id="11_f1ej7"]
+
+[sub_resource type="Curve" id="Curve_l6whh"]
+_data = [Vector2(0, 0.22471917), 0.0, 0.0, 0, 0, Vector2(0.12790698, 1), 0.0, 0.0, 0, 0, Vector2(0.34883726, 0.92134833), 0.0, 0.0, 0, 0, Vector2(0.45930237, 0.73033714), 0.0, 0.0, 0, 0, Vector2(0.5523256, 0.94382024), -0.18118009, -0.18118009, 0, 0, Vector2(0.633721, 0.68539333), 0.0, 0.0, 0, 0, Vector2(0.68604654, 1), 0.0, 0.0, 0, 0, Vector2(0.86046517, 0.8651686), 0.0, 0.0, 0, 0, Vector2(1, 0.28089893), 6.902094, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="Curve" id="Curve_eoxbu"]
+_limits = [0.0, 1.6, 0.0, 1.0]
+_data = [Vector2(0, 1.6), 0.0, 0.0, 0, 0, Vector2(1, 1.1505617), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_gkaug"]
+_data = [Vector2(0, 0.41573036), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_smehm"]
+shader = ExtResource("3_cwcsj")
+shader_parameter/pixel_size = 2.000000095
+shader_parameter/mix_sampling = 0
+shader_parameter/skin = Color(1, 1, 1, 1)
+shader_parameter/flash = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_smehm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ur7pv"]
+resource_name = "die"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.20000002, 0.26666668, 0.33333334, 0.4, 0.5, 0.6, 0.6666666, 0.73333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 0), Vector2(1, 1), Vector2(-0.875, 0), Vector2(-0.79, -1.375), Vector2(-0.79, 0.98), Vector2(1, 0), Vector2(1, 1), Vector2(-0.875, 0), Vector2(-0.79, -1.375), Vector2(-0.79, 0.98)]
+}
+
+[sub_resource type="Animation" id="Animation_fjrip"]
+resource_name = "pulse"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.21, 0.7, 0.8),
+"transitions": PackedFloat32Array(0.43527517, 0.43527517, 0.43527517, 0.43527517),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.425, 2.425), Vector2(1.75, 1.75), Vector2(2, 2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ur7pv"]
+_data = {
+&"RESET": SubResource("Animation_smehm"),
+&"die": SubResource("Animation_ur7pv"),
+&"pulse": SubResource("Animation_fjrip")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d7i8v"]
+resource_local_to_scene = true
+shader = ExtResource("3_cwcsj")
+shader_parameter/pixel_size = 2.250000106875
+shader_parameter/mix_sampling = 0
+shader_parameter/skin = Color(1, 1, 1, 1)
+shader_parameter/flash = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_fjrip"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.135, 0.6533333)
+colors = PackedColorArray(0, 0, 0, 0.5921569, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_eoxbu"]
+gradient = SubResource("Gradient_fjrip")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ge28"]
+size = Vector2(36, 36)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l6whh"]
+shader = ExtResource("3_cwcsj")
+shader_parameter/pixel_size = 1.8000000855
+shader_parameter/mix_sampling = 0
+shader_parameter/skin = Color(1, 1, 1, 1)
+shader_parameter/flash = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4orqs"]
+atlas = ExtResource("6_l6whh")
+region = Rect2(0, 0, 36, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q2aki"]
+atlas = ExtResource("6_l6whh")
+region = Rect2(0, 0, 9, 9)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_thewn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4orqs")
+}, {
+"duration": 0.21,
+"texture": SubResource("AtlasTexture_q2aki")
+}],
+"loop": false,
+"name": &"pop",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q2aki")
+}],
+"loop": true,
+"name": &"rest",
+"speed": 5.0
+}]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fjrip"]
+load_path = "res://.godot/imported/heart.png-69bff64251259751f4bcc5909839a008.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
+atlas = SubResource("CompressedTexture2D_fjrip")
+region = Rect2(49, 15, 4, 7)
+
+[sub_resource type="Curve" id="Curve_fjrip"]
+_data = [Vector2(0, 0.84269667), 0.0, 0.0, 0, 0, Vector2(0.13953489, 1), 0.0, 0.0, 0, 0, Vector2(0.5697675, 0.9101124), 0.0, 0.0, 0, 0, Vector2(1, 0.10112369), -4.251686, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
+atlas = ExtResource("4_fjrip")
+region = Rect2(55, 15, 4, 7)
+
+[node name="player" type="CharacterBody2D"]
+collision_layer = 9
+collision_mask = 2
+script = ExtResource("1_7ge28")
+
+[node name="trails" type="CPUParticles2D" parent="."]
+position = Vector2(0, 10)
+emitting = false
+amount = 4
+lifetime = 0.28
+gravity = Vector2(0, 0)
+angular_velocity_min = 5.51
+angular_velocity_max = 257.88
+scale_amount_min = 10.0
+scale_amount_max = 22.75
+scale_amount_curve = SubResource("Curve_l6whh")
+color = Color(1, 1, 1, 0.25882354)
+
+[node name="dash_ghost" type="CPUParticles2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -1.5258789e-05)
+emitting = false
+amount = 4
+texture = ExtResource("2_gkaug")
+lifetime = 0.15000000000000002
+gravity = Vector2(0, 0)
+split_scale = true
+scale_curve_x = SubResource("Curve_eoxbu")
+scale_curve_y = SubResource("Curve_gkaug")
+color = Color(1, 1, 1, 0.09019608)
+
+[node name="heart" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_smehm")
+scale = Vector2(2, 2)
+texture = ExtResource("4_fjrip")
+offset = Vector2(1, 0)
+hframes = 2
+
+[node name="heartAnimation" type="AnimationPlayer" parent="heart"]
+libraries = {
+&"": SubResource("AnimationLibrary_ur7pv")
+}
+speed_scale = 0.96
+
+[node name="sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+material = SubResource("ShaderMaterial_d7i8v")
+position = Vector2(0, 18)
+texture = ExtResource("2_eoxbu")
+offset = Vector2(0, -18)
+
+[node name="Sprite2D" type="Sprite2D" parent="sprite"]
+modulate = Color(1, 1, 1, 0.3529412)
+show_behind_parent = true
+use_parent_material = true
+position = Vector2(-1, -4)
+scale = Vector2(0.93, 0.434)
+texture = SubResource("GradientTexture2D_eoxbu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_7ge28")
+
+[node name="Gloves" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(64, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("5_d7i8v")
+
+[node name="shoot_effect" type="AnimatedSprite2D" parent="Gloves"]
+material = SubResource("ShaderMaterial_l6whh")
+position = Vector2(11, 0.5)
+sprite_frames = SubResource("SpriteFrames_thewn")
+animation = &"rest"
+speed_scale = 2.0
+
+[node name="dash_timer" type="Timer" parent="."]
+wait_time = 0.12
+one_shot = true
+
+[node name="dash_cooldown" type="Timer" parent="."]
+wait_time = 0.2
+one_shot = true
+
+[node name="shoot_cooldown" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true
+
+[node name="left_shreed" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 1
+texture = SubResource("AtlasTexture_smehm")
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+direction = Vector2(-1, -1)
+spread = 12.0
+initial_velocity_min = 300.0
+initial_velocity_max = 300.0
+damping_max = 61.856
+scale_amount_min = 3.0
+scale_amount_max = 3.5
+scale_amount_curve = SubResource("Curve_fjrip")
+
+[node name="right_shreed" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 1
+texture = SubResource("AtlasTexture_ur7pv")
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+direction = Vector2(1, -1)
+spread = 12.0
+initial_velocity_min = 300.0
+initial_velocity_max = 300.0
+damping_max = 61.856
+scale_amount_min = 3.0
+scale_amount_max = 3.5
+scale_amount_curve = SubResource("Curve_fjrip")
+
+[node name="shoot" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_d2wvv")
+volume_db = -20.0
+bus = &"sound"
+
+[node name="hurt" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_3v2ag")
+volume_db = -40.0
+bus = &"sound"
+
+[node name="dash" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_jej6c")
+volume_db = -40.0
+bus = &"sound"
+
+[node name="die" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_f1ej7")
+volume_db = -10.0
+bus = &"sound"
+
+[connection signal="timeout" from="dash_timer" to="." method="_on_dash_timer_timeout"]

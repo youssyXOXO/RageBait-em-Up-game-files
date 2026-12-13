@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3 uid="uid://dqu6bohhkoosl"]
+
+[ext_resource type="Script" uid="uid://dvxmtllp6cqi0" path="res://scripts/bombs.gd" id="1_y6727"]
+[ext_resource type="Shader" uid="uid://cni7hyvkhals3" path="res://resources/pixel_rotation.gdshader" id="2_q5ffe"]
+[ext_resource type="Texture2D" uid="uid://dppvkaidv2mac" path="res://sprites/bomb.png" id="3_p1peu"]
+[ext_resource type="AudioStream" uid="uid://bkbaex4k4c8i1" path="res://resources/sounds/shoot.wav" id="4_p1peu"]
+
+[sub_resource type="Curve" id="Curve_q5ffe"]
+_limits = [4.0, 9.0, 1.0, 11.0]
+_data = [Vector2(1, 4), 0.0, 0.0, 0, 0, Vector2(11, 9), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fjyiy"]
+shader = ExtResource("2_q5ffe")
+shader_parameter/pixel_size = 3.9890001894775
+shader_parameter/mix_sampling = 0
+shader_parameter/skin = Color(1, 1, 1, 1)
+shader_parameter/flash = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y6727"]
+size = Vector2(32, 32)
+
+[node name="bombs" type="RigidBody2D"]
+collision_mask = 8
+script = ExtResource("1_y6727")
+bomb_bullets_num = SubResource("Curve_q5ffe")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_fjyiy")
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("3_p1peu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_y6727")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="boom" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_p1peu")
+volume_db = -15.0
+pitch_scale = 0.6
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

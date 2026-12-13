@@ -1,0 +1,70 @@
+[gd_scene load_steps=8 format=3 uid="uid://cassfa05sljbm"]
+
+[ext_resource type="Script" uid="uid://bcrqs2jsnr4ew" path="res://scripts/dialogue.gd" id="1_3n4vj"]
+[ext_resource type="Texture2D" uid="uid://b7g1mmblx06rs" path="res://sprites/icon.png" id="2_3n4vj"]
+[ext_resource type="FontFile" uid="uid://45gyrjil4af1" path="res://resources/plumppixel.ttf" id="2_bfpow"]
+[ext_resource type="Texture2D" uid="uid://btl7u6ny2iyse" path="res://sprites/15018f30a3b18c1348466df0c92d1e97.jpg" id="3_fyky8"]
+[ext_resource type="AudioStream" uid="uid://d4hclvfm557nr" path="res://resources/sounds/freesound_gamestudio-button-394464.mp3" id="5_led2e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fyky8"]
+bg_color = Color(0, 0, 0, 0.3764706)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3n4vj"]
+bg_color = Color(0, 0, 0, 0.6039216)
+
+[node name="dialogue" type="CanvasLayer"]
+process_mode = 3
+visible = false
+script = ExtResource("1_3n4vj")
+faces = Array[Texture2D]([ExtResource("2_3n4vj"), ExtResource("3_fyky8")])
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 893.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(0, 114)
+theme_override_styles/panel = SubResource("StyleBoxFlat_fyky8")
+
+[node name="text" type="RichTextLabel" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 150.0
+offset_top = 21.0
+offset_right = 2.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_separation = 20
+theme_override_fonts/normal_font = ExtResource("2_bfpow")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+fit_content = true
+horizontal_alignment = 1
+
+[node name="speaker" type="Panel" parent="Panel"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = -57.0
+offset_right = 152.0
+offset_bottom = 43.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3n4vj")
+
+[node name="TextureRect" type="TextureRect" parent="Panel/speaker"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_3n4vj")
+expand_mode = 1
+
+[node name="pop" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_led2e")
+volume_db = -20.0
+pitch_scale = 0.64

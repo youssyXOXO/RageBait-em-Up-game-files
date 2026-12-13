@@ -1,0 +1,1241 @@
+[gd_scene load_steps=108 format=3 uid="uid://bdp0owv4ngwnf"]
+
+[ext_resource type="Script" uid="uid://4rllxu4dvc6w" path="res://scripts/world.gd" id="1_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://c0k3q4d0muju0" path="res://scenes/player.tscn" id="1_rwgxs"]
+[ext_resource type="Script" uid="uid://d012ejviys3m" path="res://scripts/boss.gd" id="3_7r4gi"]
+[ext_resource type="Texture2D" uid="uid://dh63rijexrc77" path="res://icon.svg" id="4_71j4m"]
+[ext_resource type="Shader" uid="uid://cni7hyvkhals3" path="res://resources/pixel_rotation.gdshader" id="4_e3hyu"]
+[ext_resource type="Texture2D" uid="uid://b0n02xv4ykfnw" path="res://sprites/phone.png" id="4_fh13f"]
+[ext_resource type="Script" uid="uid://oir8r4ng54sy" path="res://scripts/state_machine_manager.gd" id="4_k0juu"]
+[ext_resource type="Script" uid="uid://2ynf2n83v80" path="res://scripts/boss/hat.gd" id="4_q5onr"]
+[ext_resource type="Script" uid="uid://duib3ga452tc1" path="res://scripts/boss/hat_attack_2.gd" id="6_i7141"]
+[ext_resource type="Texture2D" uid="uid://b65a06vay7hwb" path="res://sprites/hat-Sheet.png" id="6_jhx03"]
+[ext_resource type="Script" uid="uid://dysjlk6ey1146" path="res://scripts/boss/hat_attack_1.gd" id="6_qfnet"]
+[ext_resource type="Script" uid="uid://dtx12u340a8gw" path="res://scripts/boss/hat_attack_3.gd" id="7_i7141"]
+[ext_resource type="Script" uid="uid://cf0pa53xeeq1m" path="res://scripts/boss/shoot.gd" id="8_4mrxx"]
+[ext_resource type="Script" uid="uid://ectawuliwlj6" path="res://scripts/boss/hat_attack_4.gd" id="12_ctatt"]
+[ext_resource type="Script" uid="uid://kb5w3x7rnmir" path="res://scripts/boss/idle.gd" id="12_pm21f"]
+[ext_resource type="FontFile" uid="uid://45gyrjil4af1" path="res://resources/plumppixel.ttf" id="13_jhx03"]
+[ext_resource type="Script" uid="uid://g8eetvphyjn4" path="res://scripts/ui.gd" id="14_dss4m"]
+[ext_resource type="Script" uid="uid://v7vwkvb8ustm" path="res://scripts/tutorial.gd" id="14_o8fc1"]
+[ext_resource type="Script" uid="uid://63jqwodiyxg" path="res://scripts/custom_bbcode.gd" id="14_xo05s"]
+[ext_resource type="Texture2D" uid="uid://ds24wum2t8q03" path="res://sprites/tile.png" id="17_7t5mc"]
+[ext_resource type="Texture2D" uid="uid://b708w2pjpjrjt" path="res://sprites/Sprite-0005.png" id="17_kpybi"]
+[ext_resource type="Texture2D" uid="uid://ck1o51oaimfs3" path="res://sprites/Sprite-0002.png" id="18_ctatt"]
+[ext_resource type="Script" uid="uid://babeik7elvk1w" path="res://scripts/camera.gd" id="19_pm21f"]
+[ext_resource type="Texture2D" uid="uid://0j1pvqml744p" path="res://sprites/Sprite-0004.png" id="19_xgqkh"]
+[ext_resource type="Texture2D" uid="uid://b2mk0pb6j870f" path="res://sprites/Sprite-0003.png" id="20_munwf"]
+[ext_resource type="Texture2D" uid="uid://bm6t4twtbxdu8" path="res://sprites/restart1.png" id="23_8u370"]
+[ext_resource type="Texture2D" uid="uid://dnhddy5xyamie" path="res://sprites/restart2.png" id="24_rga7q"]
+[ext_resource type="Texture2D" uid="uid://dqp25adgdrhm8" path="res://sprites/player.png" id="25_rup4s"]
+[ext_resource type="Texture2D" uid="uid://c0rp4yoeilf2s" path="res://sprites/crank.png" id="25_ts3gi"]
+[ext_resource type="Texture2D" uid="uid://c6hcyy0w4psu1" path="res://sprites/calibre.png" id="26_0nbtd"]
+[ext_resource type="Texture2D" uid="uid://dx3utxxai0ske" path="res://sprites/anger_nerv.png" id="27_37qwj"]
+[ext_resource type="Texture2D" uid="uid://btl7u6ny2iyse" path="res://sprites/15018f30a3b18c1348466df0c92d1e97.jpg" id="28_37qwj"]
+[ext_resource type="Texture2D" uid="uid://da3077aqvfpyt" path="res://sprites/360_F_1971993876_hbTfUtJQK8UepYNVnojtVAE1iZRY3zyY.jpg" id="29_navra"]
+[ext_resource type="Texture2D" uid="uid://co6j3dbs62ely" path="res://sprites/explosion.png" id="30_navra"]
+[ext_resource type="AudioStream" uid="uid://cpkcvagu5nust" path="res://resources/call.mp3" id="32_rup4s"]
+[ext_resource type="AudioStream" uid="uid://bm2hsuwfdiywy" path="res://resources/sounds/lordsonny-punch-a-rock-161647.mp3" id="33_ggc52"]
+[ext_resource type="AudioStream" uid="uid://c313ifnskbuog" path="res://resources/sounds/gun_shot_police.mp3" id="34_817gm"]
+[ext_resource type="Shader" uid="uid://cbxuv1kbnr2w1" path="res://resources/blur.gdshader" id="34_x2olw"]
+[ext_resource type="Texture2D" uid="uid://v65c4vv6xoug" path="res://sprites/blood.png" id="35_817gm"]
+[ext_resource type="Texture2D" uid="uid://b32ff7i2ge5dr" path="res://sprites/hat.png" id="36_ggc52"]
+[ext_resource type="AudioStream" uid="uid://cq8uiannhvhpn" path="res://resources/sounds/yay.mp3" id="39_l8ah6"]
+
+[sub_resource type="Curve" id="Curve_fh13f"]
+_limits = [-110.0, 110.0, 0.0, 500.0]
+_data = [Vector2(0, 110), 0.0, 0.0, 0, 0, Vector2(500, -110), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_rup4s"]
+_limits = [0.0, 25.0, 0.0, 100.0]
+_data = [Vector2(0, 25), 0.0, 0.0, 0, 0, Vector2(100, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_4kbfs"]
+_limits = [0.0, 4.0, 1.0, 10.0]
+_data = [Vector2(1, 4), 0.0, 0.0, 0, 0, Vector2(5.353261, 0.6741576), 0.0, 0.0, 0, 0, Vector2(10, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_rga7q"]
+_limits = [0.0, 36.0, 0.0, 175.0]
+_data = [Vector2(0, 36), 0.0, 0.0, 0, 0, Vector2(62.771736, 36), 0.0, 0.0, 0, 0, Vector2(160.73369, 18.202246), 0.0, 0.0, 0, 0, Vector2(175, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q5onr"]
+size = Vector2(128, 1290)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jhx03"]
+size = Vector2(904, 144)
+
+[sub_resource type="Curve" id="Curve_luhhm"]
+_limits = [1.0, 10.0, 0.0, 500.0]
+_data = [Vector2(0, 10), 0.0, 0.0, 0, 0, Vector2(500, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_navra"]
+_limits = [3.0, 6.0, 1.0, 11.0]
+_data = [Vector2(1, 3), 0.0, -0.08269682, 0, 0, Vector2(11, 6), -0.021204261, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q5onr"]
+shader = ExtResource("4_e3hyu")
+shader_parameter/pixel_size = 3.22000015295
+shader_parameter/mix_sampling = 0
+shader_parameter/skin = Color(1, 1, 1, 1)
+shader_parameter/flash = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_jhx03"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.135, 0.6533333)
+colors = PackedColorArray(0, 0, 0, 0.5921569, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_q5onr"]
+gradient = SubResource("Gradient_jhx03")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e3hyu"]
+shader = ExtResource("4_e3hyu")
+shader_parameter/pixel_size = 3.0000001425
+shader_parameter/mix_sampling = 0
+shader_parameter/skin = Color(1, 1, 1, 1)
+shader_parameter/flash = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8fc1"]
+atlas = ExtResource("6_jhx03")
+region = Rect2(54, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ts3gi"]
+atlas = ExtResource("6_jhx03")
+region = Rect2(108, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xo05s"]
+atlas = ExtResource("6_jhx03")
+region = Rect2(0, 0, 54, 54)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dss4m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o8fc1")
+}],
+"loop": true,
+"name": &"asleep",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ts3gi")
+}],
+"loop": true,
+"name": &"evil",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xo05s")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_71j4m"]
+size = Vector2(57, 63)
+
+[sub_resource type="Animation" id="Animation_w7kh3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_7r4gi"]
+resource_name = "pull"
+length = 0.55
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.5, 0.55),
+"transitions": PackedFloat32Array(0.5, 0.22531271, 0.22531271, 1.2745603),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.386, 1.398), Vector2(1.952, 2.338), Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_q5onr"]
+resource_name = "shoot"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.2),
+"transitions": PackedFloat32Array(2, 0.5, 0.5, 0.5),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.636, 1.247), Vector2(1.388, 2.658), Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_e3hyu"]
+resource_name = "vomit"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.18244408, 0.28244406),
+"transitions": PackedFloat32Array(-0.5, -0.5, -0.5, -0.5),
+"update": 0,
+"values": [Vector2(1.982, 1.886), Vector2(1.308, 2.04), Vector2(1.982, 2.251), Vector2(1.308, 1.709)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q5onr"]
+_data = {
+&"RESET": SubResource("Animation_w7kh3"),
+&"pull": SubResource("Animation_7r4gi"),
+&"shoot": SubResource("Animation_q5onr"),
+&"vomit": SubResource("Animation_e3hyu")
+}
+
+[sub_resource type="Curve" id="Curve_ctatt"]
+_limits = [4.0, 9.0, 1.0, 11.0]
+_data = [Vector2(1, 4), 0.0, 0.06458174, 0, 0, Vector2(11, 9), 0.5005107, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_xgqkh"]
+_limits = [16.0, 40.0, 1.0, 11.0]
+_data = [Vector2(1, 16), 0.0, 0.0, 0, 0, Vector2(11, 40), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_munwf"]
+_limits = [0.2, 0.35, 1.0, 11.0]
+_data = [Vector2(1, 0.35), 0.0, -0.011624766, 0, 0, Vector2(11, 0.2), 0.00865748, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ts3gi"]
+_limits = [0.4, 0.8044944, 1.0, 11.0]
+_data = [Vector2(1, 0.8044944), 0.0, 0.019431636, 0, 0, Vector2(11, 0.4), -0.06816477, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_0nbtd"]
+_limits = [5.0, 12.0, 1.0, 11.0]
+_data = [Vector2(1, 5), 0.0, 0.0, 0, 0, Vector2(11, 12), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_37qwj"]
+_limits = [0.3, 0.55, 1.0, 11.0]
+_data = [Vector2(1, 0.55), 0.0, 0.0, 0, 0, Vector2(11, 0.3), 0.02590881, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7r4gi"]
+size = Vector2(32, 32)
+
+[sub_resource type="LabelSettings" id="LabelSettings_o8fc1"]
+font = ExtResource("13_jhx03")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_xo05s"]
+viewport_path = NodePath("boss/SubViewport")
+
+[sub_resource type="Curve" id="Curve_dss4m"]
+_data = [Vector2(0, 0.29213488), 0.0, 0.0, 0, 0, Vector2(0.25000003, 1), 0.0, 0.0, 0, 0, Vector2(0.5523256, 0.9101124), 0.0, 0.0, 0, 0, Vector2(0.86046517, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.41573036), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7iits"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kpybi"]
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_dss4m"]
+script = ExtResource("14_xo05s")
+metadata/_custom_type_script = "uid://63jqwodiyxg"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rup4s"]
+shader = ExtResource("4_e3hyu")
+shader_parameter/pixel_size = 2.000000095
+shader_parameter/mix_sampling = 0
+shader_parameter/skin = Color(1, 1, 1, 1)
+shader_parameter/flash = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4kbfs"]
+shader = ExtResource("4_e3hyu")
+shader_parameter/pixel_size = 2.50000011875
+shader_parameter/mix_sampling = 0
+shader_parameter/skin = Color(1, 1, 1, 1)
+shader_parameter/flash = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_luhhm"]
+atlas = ExtResource("29_navra")
+region = Rect2(0, 0, 514, 360)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fh13f"]
+atlas = ExtResource("30_navra")
+region = Rect2(0, 0, 350, 498)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rup4s"]
+atlas = ExtResource("30_navra")
+region = Rect2(350, 0, 350, 498)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kbfs"]
+atlas = ExtResource("30_navra")
+region = Rect2(700, 0, 350, 498)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f17e3"]
+atlas = ExtResource("30_navra")
+region = Rect2(1050, 0, 350, 498)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2olw"]
+atlas = ExtResource("30_navra")
+region = Rect2(1400, 0, 350, 498)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_817gm"]
+atlas = ExtResource("30_navra")
+region = Rect2(1750, 0, 350, 498)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ggc52"]
+atlas = ExtResource("30_navra")
+region = Rect2(2100, 0, 350, 498)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8ah6"]
+atlas = ExtResource("30_navra")
+region = Rect2(2450, 0, 350, 498)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e75v4"]
+atlas = ExtResource("30_navra")
+region = Rect2(2800, 0, 350, 498)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8u370"]
+atlas = ExtResource("30_navra")
+region = Rect2(3150, 0, 350, 498)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rga7q"]
+atlas = ExtResource("30_navra")
+region = Rect2(3500, 0, 350, 498)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6oujy"]
+atlas = ExtResource("30_navra")
+region = Rect2(3850, 0, 350, 498)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hi6a0"]
+atlas = ExtResource("30_navra")
+region = Rect2(4200, 0, 350, 498)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eo1xk"]
+atlas = ExtResource("30_navra")
+region = Rect2(4550, 0, 350, 498)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18clu"]
+atlas = ExtResource("30_navra")
+region = Rect2(4900, 0, 350, 498)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4wdv8"]
+atlas = ExtResource("30_navra")
+region = Rect2(5250, 0, 350, 498)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d46x8"]
+atlas = ExtResource("30_navra")
+region = Rect2(5600, 0, 350, 498)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3l05q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_luhhm")
+}],
+"loop": true,
+"name": &"car",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fh13f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rup4s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4kbfs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f17e3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x2olw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_817gm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ggc52")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8ah6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e75v4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8u370")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rga7q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6oujy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hi6a0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eo1xk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18clu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4wdv8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d46x8")
+}],
+"loop": true,
+"name": &"explode",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_fh13f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-225.99994, 606)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(585, 564)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("player/Sprite2D:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("player/Sprite2D:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05)]
+}
+
+[sub_resource type="Animation" id="Animation_luhhm"]
+resource_name = "boom"
+length = 5.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.1000001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-225.99994, 606), Vector2(529.99994, 576.00006)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.2, 2.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1e-05, 1e-05), Vector2(0.435, 0.435)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(2.2, 2.4, 2.6000001, 2.8000002),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 6.2831855, 12.566371, 18.849556]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(2.2, 2.5, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(585, 564), Vector2(491, 491.00006), Vector2(383, 588)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D2")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(2.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"explode", 1.0, false],
+"method": &"play"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(3.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"police_officer_talk"
+}]
+}
+tracks/6/type = "audio"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("AudioStreamPlayer")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"clips": [{
+"end_offset": 3.6504,
+"start_offset": 0.0,
+"stream": ExtResource("33_ggc52")
+}],
+"times": PackedFloat32Array(1.5)
+}
+tracks/6/use_blend = true
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("camera")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(2.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [5.0, 0.7],
+"method": &"shake"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_4kbfs"]
+resource_name = "call"
+length = 2.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("player/Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-60, -20)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("player/Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(0.18, 0.18)]
+}
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("32_rup4s")
+}],
+"times": PackedFloat32Array(0.6)
+}
+tracks/2/use_blend = true
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ColorRect")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"hide"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_ggc52"]
+resource_name = "gunshot"
+length = 4.0
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AudioStreamPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("34_817gm")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("34_817gm")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("34_817gm")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("34_817gm")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("34_817gm")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("34_817gm")
+}],
+"times": PackedFloat32Array(0.6333332, 1.0666666, 1.3999999, 1.8999999, 2.1999998, 2.4666667)
+}
+tracks/0/use_blend = true
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rup4s"]
+_data = {
+&"RESET": SubResource("Animation_fh13f"),
+&"boom": SubResource("Animation_luhhm"),
+&"call": SubResource("Animation_4kbfs"),
+&"gunshot": SubResource("Animation_ggc52")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l8ah6"]
+shader = ExtResource("34_x2olw")
+shader_parameter/strength = 6
+
+[sub_resource type="Gradient" id="Gradient_8u370"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(0.92941177, 0.1254902, 0.36862746, 1, 1, 1, 1, 1, 0.92941177, 0.1254902, 0.36862746, 1, 0.92941177, 0.1254902, 0.36862746, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rga7q"]
+gradient = SubResource("Gradient_8u370")
+width = 3
+height = 3
+fill_to = Vector2(0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6oujy"]
+size = Vector2(656, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8u370"]
+size = Vector2(656, 28.205)
+
+[node name="world" type="Node2D"]
+script = ExtResource("1_4wyf3")
+crank_rotation_curve = SubResource("Curve_fh13f")
+eleven_curve = SubResource("Curve_rup4s")
+vibration_curve = SubResource("Curve_4kbfs")
+barrier_width = SubResource("Curve_rga7q")
+metadata/_edit_horizontal_guides_ = [-701.0]
+metadata/_edit_lock_ = true
+
+[node name="walls" type="StaticBody2D" parent="."]
+collision_layer = 3
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls"]
+position = Vector2(-64, 517)
+shape = SubResource("RectangleShape2D_q5onr")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="walls"]
+position = Vector2(712, 520)
+shape = SubResource("RectangleShape2D_q5onr")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="walls"]
+position = Vector2(324, 1096)
+shape = SubResource("RectangleShape2D_jhx03")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="walls"]
+position = Vector2(320, -72)
+shape = SubResource("RectangleShape2D_jhx03")
+
+[node name="bullet_detector" type="Area2D" parent="."]
+metadata/_edit_lock_ = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="bullet_detector"]
+build_mode = 1
+polygon = PackedVector2Array(-320, -216, 1008, -216, 1000, 1400, -320, 1400)
+
+[node name="BG" type="TextureRect" parent="."]
+z_index = -4
+offset_left = -54.0
+offset_top = -54.0
+offset_right = 702.0
+offset_bottom = 1078.0
+texture = ExtResource("17_7t5mc")
+stretch_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="player" parent="." node_paths=PackedStringArray("camera") instance=ExtResource("1_rwgxs")]
+position = Vector2(324, 811)
+camera = NodePath("../camera")
+
+[node name="Sprite2D" type="Sprite2D" parent="player"]
+scale = Vector2(1e-05, 1e-05)
+texture = ExtResource("4_fh13f")
+
+[node name="boss" type="Node2D" parent="." node_paths=PackedStringArray("tutorial", "lasers_markers1")]
+position = Vector2(324, 364)
+script = ExtResource("3_7r4gi")
+health_to_crank_curve = SubResource("Curve_luhhm")
+tutorial = NodePath("../UI/tutorial")
+lasers_markers1 = NodePath("../lasers_markers1")
+lasers_count_curve = SubResource("Curve_navra")
+metadata/_edit_lock_ = true
+
+[node name="shadow" type="Sprite2D" parent="boss"]
+modulate = Color(1, 1, 1, 0.5176471)
+show_behind_parent = true
+z_index = -1
+material = SubResource("ShaderMaterial_q5onr")
+position = Vector2(0, 150)
+scale = Vector2(1.55, 0.723)
+texture = SubResource("GradientTexture2D_q5onr")
+
+[node name="hat" type="Area2D" parent="boss" node_paths=PackedStringArray("shadow")]
+process_mode = 3
+script = ExtResource("4_q5onr")
+shadow = NodePath("../shadow")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="boss/hat"]
+z_index = 1
+material = SubResource("ShaderMaterial_e3hyu")
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_dss4m")
+animation = &"asleep"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boss/hat"]
+position = Vector2(0.5, -10.5)
+shape = SubResource("RectangleShape2D_71j4m")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="boss/hat"]
+libraries = {
+&"": SubResource("AnimationLibrary_q5onr")
+}
+
+[node name="states_manager" type="Node" parent="boss/hat" node_paths=PackedStringArray("parent")]
+process_mode = 1
+script = ExtResource("4_k0juu")
+parent = NodePath("..")
+
+[node name="hat_attack1" type="Node" parent="boss/hat/states_manager"]
+script = ExtResource("6_qfnet")
+bullets_num_curve = SubResource("Curve_ctatt")
+bullets_wave_curve = SubResource("Curve_xgqkh")
+wait_time = 7.0
+
+[node name="Timer" type="Timer" parent="boss/hat/states_manager/hat_attack1"]
+wait_time = 0.09
+
+[node name="hat_attack2" type="Node" parent="boss/hat/states_manager"]
+script = ExtResource("6_i7141")
+arms_num_curve = SubResource("Curve_ctatt")
+arm_spawn_time_curve = SubResource("Curve_munwf")
+
+[node name="Timer" type="Timer" parent="boss/hat/states_manager/hat_attack2"]
+wait_time = 0.15
+
+[node name="hat_attack3" type="Node" parent="boss/hat/states_manager"]
+script = ExtResource("7_i7141")
+bomb_send_time_curve = SubResource("Curve_ts3gi")
+
+[node name="Timer" type="Timer" parent="boss/hat/states_manager/hat_attack3"]
+wait_time = 0.5
+
+[node name="hat_attack4" type="Node" parent="boss/hat/states_manager"]
+script = ExtResource("12_ctatt")
+shotgun_num_bullets_curve = SubResource("Curve_0nbtd")
+shotgun_time_curve = SubResource("Curve_37qwj")
+wait_time = 9.0
+
+[node name="Timer" type="Timer" parent="boss/hat/states_manager/hat_attack4"]
+wait_time = 0.25
+
+[node name="idle" type="Node" parent="boss/hat/states_manager"]
+script = ExtResource("12_pm21f")
+wait_time = 1.25
+
+[node name="left_hand" type="Area2D" parent="boss"]
+visible = false
+position = Vector2(-64, 91)
+
+[node name="Sprite2D" type="Sprite2D" parent="boss/left_hand"]
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("4_71j4m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boss/left_hand"]
+shape = SubResource("RectangleShape2D_7r4gi")
+
+[node name="states_manager" type="Node" parent="boss/left_hand" node_paths=PackedStringArray("parent")]
+script = ExtResource("4_k0juu")
+parent = NodePath("..")
+
+[node name="shoot" type="Node" parent="boss/left_hand/states_manager" node_paths=PackedStringArray("player")]
+script = ExtResource("8_4mrxx")
+player = NodePath("../../../../player")
+
+[node name="Timer" type="Timer" parent="boss/left_hand/states_manager/shoot"]
+wait_time = 0.35
+
+[node name="laser" type="Node" parent="boss/left_hand/states_manager" node_paths=PackedStringArray("player")]
+script = ExtResource("8_4mrxx")
+player = NodePath("../../../../player")
+
+[node name="Timer" type="Timer" parent="boss/left_hand/states_manager/laser"]
+wait_time = 0.35
+
+[node name="SubViewport" type="SubViewport" parent="boss"]
+transparent_bg = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(11, 13)
+
+[node name="Label" type="Label" parent="boss/SubViewport"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "z"
+label_settings = SubResource("LabelSettings_o8fc1")
+
+[node name="sleep_particle" type="CPUParticles2D" parent="boss"]
+process_mode = 3
+position = Vector2(38, -33)
+amount = 3
+texture = SubResource("ViewportTexture_xo05s")
+lifetime = 2.0
+speed_scale = 0.85
+direction = Vector2(1, -1)
+spread = 13.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 32.0
+initial_velocity_max = 32.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_dss4m")
+
+[node name="laser_timer" type="Timer" parent="boss"]
+wait_time = 7.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+process_mode = 3
+script = ExtResource("14_dss4m")
+
+[node name="pause_screen" type="ColorRect" parent="UI"]
+visible = false
+z_index = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.32156864)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UI/pause_screen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -124.0
+offset_top = -176.0
+offset_right = 115.0
+offset_bottom = -57.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("13_jhx03")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "[wave]pause"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="UI/pause_screen"]
+modulate = Color(1, 1, 1, 0.8980392)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = 23.0
+offset_right = 128.0
+offset_bottom = 142.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("13_jhx03")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[wave]meow :)"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/pause_screen"]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = -21.0
+offset_right = 148.0
+offset_bottom = 79.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 9
+alignment = 1
+
+[node name="audio" type="CheckBox" parent="UI/pause_screen/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7iits")
+theme_override_icons/checked = ExtResource("17_kpybi")
+theme_override_icons/unchecked = ExtResource("18_ctatt")
+icon_alignment = 1
+expand_icon = true
+
+[node name="music" type="CheckBox" parent="UI/pause_screen/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_kpybi")
+theme_override_icons/checked = ExtResource("19_xgqkh")
+theme_override_icons/unchecked = ExtResource("20_munwf")
+
+[node name="Button" type="TextureButton" parent="UI/pause_screen/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("23_8u370")
+texture_pressed = ExtResource("24_rga7q")
+texture_hover = ExtResource("24_rga7q")
+texture_disabled = ExtResource("23_8u370")
+texture_focused = ExtResource("23_8u370")
+stretch_mode = 3
+
+[node name="tutorial" type="RichTextLabel" parent="UI" node_paths=PackedStringArray("health_bar")]
+process_mode = 1
+z_index = 2
+offset_left = 21.0
+offset_top = 881.0
+offset_right = 365.0
+offset_bottom = 939.0
+theme_override_constants/line_separation = 6
+theme_override_fonts/normal_font = ExtResource("13_jhx03")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "
+[wave][bgcolor=white][color=black] wasd[/color][/bgcolor] to move
+"
+fit_content = true
+custom_effects = [SubResource("RichTextEffect_dss4m")]
+script = ExtResource("14_o8fc1")
+health_bar = NodePath("../health_bar")
+
+[node name="health_bar" type="RichTextLabel" parent="UI"]
+modulate = Color(1, 1, 1, 0.88235295)
+offset_left = 41.0
+offset_top = 935.0
+offset_right = 121.0
+offset_bottom = 976.0
+pivot_offset = Vector2(40, 41)
+theme_override_fonts/normal_font = ExtResource("13_jhx03")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[wave level=19][bgcolor=ff1f62][color=black] 5 "
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 21.0
+offset_top = 132.0
+offset_right = 164.0
+offset_bottom = 223.0
+
+[node name="TextureRect" type="TextureRect" parent="UI/Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("25_rup4s")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UI/Control"]
+layout_mode = 0
+offset_left = 41.0
+offset_right = 98.0
+offset_bottom = 40.0
+theme_override_fonts/normal_font = ExtResource("13_jhx03")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[wave]×1"
+
+[node name="lasers_markers1" type="Node2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="lasers_markers1"]
+position = Vector2(-64, 537)
+
+[node name="Marker2D3" type="Marker2D" parent="lasers_markers1"]
+position = Vector2(712, 537)
+
+[node name="Marker2D4" type="Marker2D" parent="lasers_markers1"]
+position = Vector2(712, 705)
+
+[node name="Marker2D2" type="Marker2D" parent="lasers_markers1"]
+position = Vector2(-64, 705)
+
+[node name="camera" type="Camera2D" parent="."]
+anchor_mode = 0
+script = ExtResource("19_pm21f")
+
+[node name="anger_crank" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_rup4s")
+position = Vector2(536, 130)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("25_ts3gi")
+
+[node name="calibr" type="Sprite2D" parent="anger_crank"]
+use_parent_material = true
+position = Vector2(0, 6)
+rotation = -1.9198622
+texture = ExtResource("26_0nbtd")
+offset = Vector2(0, -6)
+
+[node name="nerv_mark" type="Sprite2D" parent="anger_crank"]
+material = SubResource("ShaderMaterial_4kbfs")
+position = Vector2(0, 7)
+rotation = 0.6894051
+texture = ExtResource("27_37qwj")
+offset = Vector2(0, -7)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(585, 564)
+scale = Vector2(1e-05, 1e-05)
+texture = ExtResource("28_37qwj")
+
+[node name="Sprite2D2" type="AnimatedSprite2D" parent="."]
+process_mode = 3
+position = Vector2(-225.99994, 606)
+scale = Vector2(0.545, 0.545)
+sprite_frames = SubResource("SpriteFrames_3l05q")
+animation = &"car"
+speed_scale = 2.62
+flip_h = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_rup4s")
+}
+speed_scale = 1.7
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+z_index = 2
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 665.0
+offset_bottom = 1032.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+volume_db = -40.0
+bus = &"sound"
+
+[node name="Blood" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_l8ah6")
+position = Vector2(303.00003, 334.00003)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("35_817gm")
+
+[node name="Blood2" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_l8ah6")
+position = Vector2(301, 334)
+scale = Vector2(2.44, 2.2)
+skew = -0.12217307
+texture = ExtResource("36_ggc52")
+
+[node name="yay" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("39_l8ah6")
+volume_db = -32.0
+pitch_scale = 1.29
+bus = &"sound"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 406.0
+offset_top = 155.0
+offset_right = 659.0
+offset_bottom = 274.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("13_jhx03")
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "[shake level=7]Di[color=ff1f62]ffi[color=white]cul[color=ff1f62]ty"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="barrier" type="StaticBody2D" parent="."]
+position = Vector2(0, 350)
+collision_layer = 3
+
+[node name="Line2D" type="Line2D" parent="barrier"]
+points = PackedVector2Array(0, 0, 648, 0)
+width = 0.0
+texture = SubResource("GradientTexture2D_rga7q")
+texture_mode = 1
+joint_mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="barrier"]
+position = Vector2(324, 0)
+shape = SubResource("RectangleShape2D_6oujy")
+
+[node name="Area2D" type="Area2D" parent="barrier"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="barrier/Area2D"]
+position = Vector2(324, 0)
+shape = SubResource("RectangleShape2D_8u370")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(86, 401)
+
+[connection signal="area_entered" from="bullet_detector" to="." method="_on_bullet_detector_area_entered"]
+[connection signal="took_damage" from="player" to="." method="_on_player_took_damage"]
+[connection signal="boss_beaten" from="boss" to="." method="_on_boss_boss_beaten"]
+[connection signal="area_entered" from="boss/hat" to="boss/hat" method="_on_area_entered"]
+[connection signal="take_damage" from="boss/hat" to="boss" method="_on_hat_take_damage"]
+[connection signal="timeout" from="boss/hat/states_manager/hat_attack1/Timer" to="boss/hat/states_manager/hat_attack1" method="_on_timer_timeout"]
+[connection signal="timeout" from="boss/hat/states_manager/hat_attack2/Timer" to="boss/hat/states_manager/hat_attack2" method="_on_timer_timeout"]
+[connection signal="timeout" from="boss/hat/states_manager/hat_attack3/Timer" to="boss/hat/states_manager/hat_attack3" method="_on_timer_timeout"]
+[connection signal="timeout" from="boss/hat/states_manager/hat_attack4/Timer" to="boss/hat/states_manager/hat_attack4" method="_on_timer_timeout"]
+[connection signal="timeout" from="boss/left_hand/states_manager/shoot/Timer" to="boss/left_hand/states_manager/shoot" method="_on_timer_timeout"]
+[connection signal="timeout" from="boss/left_hand/states_manager/laser/Timer" to="boss/left_hand/states_manager/laser" method="_on_timer_timeout"]
+[connection signal="timeout" from="boss/laser_timer" to="boss" method="_on_laser_timer_timeout"]
+[connection signal="pressed" from="UI/pause_screen/HBoxContainer/audio" to="UI" method="_on_audio_pressed"]
+[connection signal="pressed" from="UI/pause_screen/HBoxContainer/music" to="UI" method="_on_music_pressed"]
+[connection signal="pressed" from="UI/pause_screen/HBoxContainer/Button" to="UI" method="_on_button_pressed"]
+[connection signal="body_entered" from="barrier/Area2D" to="." method="_on_area_2d_body_entered"]
